@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial News Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>Financial News Summarizer</h1>
+        <p>Paste a financial news article or briefing, then generate a concise summary with sentence ranking.</p>
+      </section>
+
+      <section class="form-panel">
+        <form method="post">
+          <label for="article">Article or Briefing</label>
+          <textarea id="article" name="article" rows="14" placeholder="Enter financial news text here...">{{ article }}</textarea>
+
+          <div class="controls">
+            <label for="sentence_count">Summary length</label>
+            <input id="sentence_count" name="sentence_count" type="number" min="1" max="6" value="{{ sentence_count }}" />
+            <button type="submit">Summarize</button>
+          </div>
+        </form>
+      </section>
+
+      {% if summary is not none %}
+      <section class="output-panel">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
